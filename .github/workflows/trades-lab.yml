@@ -1,0 +1,77 @@
+name: Trades Lab - daily session replay
+on:
+  push:
+    paths:
+      - 'lab/**'
+      - '.github/workflows/trades-lab.yml'
+  schedule:
+    - cron: '45 16 * * 1-5'
+      timezone: America/New_York
+  workflow_dispatch:
+    inputs:
+      date:
+        description: Session date (YYYY-MM-DD); empty uses today's Eastern date
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test lab/replay.test.cjs
+
+  collect:
+    needs: verify
+    # Never collect real market data in the public source repository or a fork.
+    if: github.event.repository.private == true && github.repository == 'dsmiddy19/trades-lab' && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    concurrency:
+      group: trades-lab-daily
+      cancel-in-progress: false
+    permissions:
+      contents: write
+    env:
+      TZ: America/New_York
+      LAB_PRIVATE_REPO: 'true'
+      SESSION_DATE: ${{ inputs.date }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Collect and replay verified session
+        run: node lab/collect.cjs "$SESSION_DATE"
+      - name: Private daily report
+        if: success()
+        run: cat lab-output/report.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Save private research history
+        if: success()
+        run: |
+          day=$(node -p "require('./lab-output/coverage.json').date")
+          mkdir -p "lab-results/$day"
+          cp lab-output/{coverage.json,inputs.json,research.json,report.md} "lab-results/$day/"
+          git config user.name "trades-lab[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "lab-results/$day"
+          if ! git diff --cached --quiet; then
+            git commit -m "Research session $day"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
+      - name: Archive private evidence, including failed coverage attempts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: trades-lab-evidence-${{ github.run_id }}-${{ github.run_attempt }}
+          path: lab-output/
+          if-no-files-found: ignore
+          retention-days: 14
