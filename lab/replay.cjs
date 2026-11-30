@@ -125,10 +125,11 @@ function replay(tape,bounds,history=[],macro=[]){
     const macroState=macroStatus(now,macro);
     const inSession=now>=bounds.open&&now<bounds.close;
     const need=now<bounds.riskEnd?3:2;
-    const action=inSession&&a&&tech&&macroState==="CLEAR"&&(a==="BUY"?tech.buy:tech.sell)>=need?a:null;
+    const flow=complete&&side(r)&&(side(r)==="BUY"?B:S)>=CONFIG.dominant?side(r):null;
+    const action=inSession&&flow&&tech&&macroState==="CLEAR"&&(flow==="BUY"?tech.buy:tech.sell)>=need?flow:null;
     const sample={at:now,price:last?.price??null,vwap,ratio:Number.isFinite(r)?r:null,largeRatio:Number.isFinite(lr)?lr:null,
       buy:B,sell:S,filteredBuy:LB,filteredSell:LS,aboveAllSeconds:above.all,aboveLargeSeconds:above.large,
-      incomingBuy,incomingSell,outgoingBuy,outgoingSell,all:a,large:l,complete:!!complete};
+      incomingBuy,incomingSell,outgoingBuy,outgoingSell,all:a,large:l,complete:!!complete,technicalReady:!!tech,macroReady:macroState!=="UNKNOWN"};
     samples.push(sample);
     function entry(mode,dir){
       const lag1=get(now,MIN),lag3=get(now,3*MIN),lag5=get(now,5*MIN);
@@ -177,6 +178,9 @@ function replay(tape,bounds,history=[],macro=[]){
     summary:{episodes:summarize(episodes),qualifiedReplay:summarize(qualified),baseline:summarize(baseline),
       sessionSeconds:samples.filter(x=>x.at>=bounds.open&&x.at<bounds.close).length,
       freshSessionSeconds:samples.filter(x=>x.at>=bounds.open&&x.at<bounds.close&&x.complete).length,
+      technicalReadySeconds:samples.filter(x=>x.at>=bounds.open&&x.at<bounds.close&&x.technicalReady).length,
+      macroReadySeconds:samples.filter(x=>x.at>=bounds.open&&x.at<bounds.close&&x.macroReady).length,
+      allInputsReadySeconds:samples.filter(x=>x.at>=bounds.open&&x.at<bounds.close&&x.complete&&x.technicalReady&&x.macroReady).length,
       // Technical snapshots are reconstructed; not actual browser or futures fills.
       classification:"historical replay, not recorded production decisions"}};
 }
