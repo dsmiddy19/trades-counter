@@ -1,26 +1,22 @@
 {
-  "generated_at": "2026-12-10T11:20:36.320742Z",
+  "generated_at": "2026-12-11T05:57:27.669507Z",
   "source": "SoSoValue API",
   "source_url": "https://sosovalue.com/developer/data/etf",
   "etf": {
-    "date": "2026-12-09",
-    "btc_1d": 177114317.85,
-    "eth_1d": 6140703.15,
-    "btc_5d": -442082617.16,
-    "eth_5d": -263024257.4,
-    "btc_value_traded_1d": 4783077497.2,
-    "eth_value_traded_1d": 774616478.5,
-    "total_value_traded_1d": 5557693975.7,
-    "btc_net_assets": 58719278259.53,
-    "eth_net_assets": 7423788078.94,
-    "total_net_assets": 66143066338.47,
-    "btc_cum_net_inflow": 50210233716.0,
-    "eth_cum_net_inflow": 10520204018.16,
+    "date": "2026-12-10",
+    "btc_1d": -41051553.13,
+    "eth_1d": 19044879.16,
+    "btc_5d": 232473441.3,
+    "eth_5d": -88733015.16,
+    "btc_value_traded_1d": 2405874715.9,
+    "eth_value_traded_1d": 601248201.2,
+    "total_value_traded_1d": 3007122917.1,
+    "btc_net_assets": 55758472345.15,
+    "eth_net_assets": 7308510850.89,
+    "total_net_assets": 63066983196.03,
+    "btc_cum_net_inflow": 50169182162.86,
+    "eth_cum_net_inflow": 10539248897.32,
     "btc_rows": [
-      {
-        "date": "2026-12-03",
-        "net_flow": -715607611.6
-      },
       {
         "date": "2026-12-04",
         "net_flow": -535599577.09
@@ -36,13 +32,13 @@
       {
         "date": "2026-12-09",
         "net_flow": 177114317.85
+      },
+      {
+        "date": "2026-12-10",
+        "net_flow": -41051553.13
       }
     ],
     "eth_rows": [
-      {
-        "date": "2026-12-03",
-        "net_flow": -155246363.08
-      },
       {
         "date": "2026-12-04",
         "net_flow": -69953871.76
@@ -58,6 +54,10 @@
       {
         "date": "2026-12-09",
         "net_flow": 6140703.15
+      },
+      {
+        "date": "2026-12-10",
+        "net_flow": 19044879.16
       }
     ],
     "source_url": "https://sosovalue.com/developer/data/etf"
