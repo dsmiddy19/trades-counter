@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30T06:44:20.164689Z",
+  "generated_at": "2026-12-30T15:16:43.453315Z",
   "source": "SoSoValue API",
   "source_url": "https://sosovalue.com/developer/data/etf",
   "etf": {
@@ -14,7 +14,7 @@
     "btc_net_assets": 55261385884.86,
     "eth_net_assets": 7660273691.33,
     "total_net_assets": 62921659576.2,
-    "btc_cum_net_inflow": 49212353320.26,
+    "btc_cum_net_inflow": 49228701593.76,
     "eth_cum_net_inflow": 10579480436.75,
     "btc_rows": [
       {
